@@ -1,0 +1,744 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #f8f8f8;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background-color: #e30613; 
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+}
+header .logo {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60px;
+}
+header h1 {
+  font-size: 2.5rem;
+}
+header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 12px 0;
+  gap: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav a {
+  color: #e30613;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+nav a:hover {
+  background: #e30613;
+  color: #fff;
+}
+
+/* SECCIONS */
+.card {
+  display: none;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:target {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+  color: #e30613;
+  font-size: 1.9rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+.card h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #222;
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* TAULA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background: #e30613;
+  color: #fff;
+  font-weight: 600;
+}
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* PLANTILLA */
+.player-card {
+  display: inline-block;
+  width: 180px;
+  margin: 10px;
+  background: #fff;
+  border: 2px solid #e30613;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.player-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.player-card h3 {
+  color: #e30613;
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+}
+.player-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+.player-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+/* GALERIA */
+.card img {
+  max-width: 150%;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+/* PATROCINADORS */
+.sponsor-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.sponsor-logos img {
+  height: 60px;
+  object-fit: contain;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  color: #555;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVITAT */
+@media (max-width: 768px) {
+  .player-card { width: 45%; }
+  nav { gap: 10px; }
+  header h1 { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .player-card { width: 100%; }
+  header .logo { height: 50px; }
+}
+/* Contenidor principal de notícies */
+.noticies-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.noticies-container h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.noticia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Cada notícia */
+.noticia-item {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.noticia-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.noticia-item a {
+  color: inherit; 
+  text-decoration: none;
+  display: block;
+}
+
+/* Imatge de la notícia */
+.noticia-img-wrap {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+.noticia-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.noticia-text {
+  padding: 15px;
+}
+
+.noticia-text h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.noticia-data {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.noticia-resum {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+.jugadors-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Espai entre jugadors */
+}
+
+.jugador {
+    text-align: center;
+}
+
+.jugador img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;       
+    object-position: top;   
+    border-radius: 5px;
+}
+.jugador {
+  width: 300px;           
+  height: 400px;          
+  object-fit: cover;      
+  object-position: top center; 
+}
+
+#info {
+        background: #fff8f8;
+        padding: 25px;
+        border-radius: 12px;
+        max-width: 650px;
+        margin: 25px auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    h2 {
+        color: #d32f2f;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #f2c0c0;
+        padding-bottom: 5px;
+        display: inline-block;
+    }
+
+    h3 {
+        color: #d32f2f;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+    }
+
+    li {
+        margin-bottom: 8px;
+        background: #ffecec;
+        padding: 8px 12px;
+        border-left: 4px solid #d32f2f;
+        border-radius: 6px;
+    }
+
+p {
+ line-height: 1.6;
+        margin-bottom: 15px;
+}
+
+.galeria-carpetes {
+    display: flex;
+    flex-wrap: wrap;   
+    justify-content: center;
+    gap: 20px;         
+}
+
+.carpeta {
+    text-align: center;
+    width: 200px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.carpeta img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.carpeta:hover {
+    transform: scale(1.05);
+}
+
+
+body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .grid img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        a.back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #d00;
+            font-weight: bold;
+        }
+.patrocinadors {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .patrocinadors-llista {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+        align-items: center;
+    }
+
+    .patrocinador {
+        background: #ffffff10;
+        padding: 1rem;
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+        transition: transform 0.2s ease;
+    }
+
+    .patrocinador:hover {
+        transform: translateY(-5px);
+    }
+
+    .patrocinador img {
+        max-width: 200%;
+        max-height: 150px;
+        object-fit: contain;
+        margin-bottom: 0.5rem;
+    }
+
+
+.ticket-box {
+    background: #f7f7f7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 6px solid #d50000; 
+}
+
+.ticket-box h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+/* Botons */
+.ticket-box button {
+    display: inline-block;
+    background-color: #d50000;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.ticket-box button:hover {
+    background-color: #a40000;
+}
+
+/* Responsivitat */
+@media (max-width: 600px) {
+    #Abonaments.card {
+        padding: 15px;
+    }
+
+    .ticket-box {
+        padding: 15px;
+    }
+
+    .ticket-box h3 {
+        font-size: 20px;
+    }
+}
+
+
+.ticket-card {
+    background: #f4f4f4;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border-left: 6px solid #d50000; 
+    transition: 0.3s;
+}
+
+/* Efecte hover */
+.ticket-card:hover {
+    background: #ececec;
+    transform: translateX(5px);
+}
+
+.ticket-card h3 {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.ticket-card p {
+    font-size: 16px;
+    color: #333;
+    margin: 8px 0;
+}
+
+/* Botons */
+.ticket-card button {
+    display: inline-block;
+    background-color: #d50000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.ticket-card button:hover {
+    background-color: #a00000;
+    transform: scale(1.05);
+}
+
+/* Responsiu */
+@media (max-width: 600px) {
+    #Abonaments.card {
+        padding: 20px;
+    }
+
+    .ticket-card {
+        padding: 15px;
+    }
+}
+/* Secció amagada per defecte */
+.contact-section {
+    display: none;
+}
+
+/* Quan es fa clic al menú → apareix */
+#contacte:target {
+    display: block;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* GRID i FORMULARI (els mateixos que abans) */
+.contact-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form label {
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.contact-form button {
+    background: #cc0000;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #a30000;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 15px;
+}
+
+@media (max-width: 850px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+footer {
+    font-size: 16px;
+    line-height: 40px; /* igual a l'alçada de les icones per alinear millor */
+}
+
+.social-link {
+    margin-right: 10px; /* separació entre icones */
+    display: inline-block;
+    vertical-align: middle; /* alinea amb el text */
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    vertical-align: middle; /* alinea amb el text */
+}
+
+.jugadors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnes */
+    gap: 40px; /* espai entre jugadors */
+    margin-bottom: 40px;
+}
+
+.jugador {
+    text-align: center;
+}
+
+.descens {
+    border-bottom: 3px solid red;   /* línia vermella grossa */              
+}
+
+.ascens {
+    border-bottom: 3px solid rgb(71, 248, 18);   /* línia vermella grossa */              
+}
+
+.playoff {
+    border-bottom: 3px solid rgb(31, 68, 20);   /* línia vermella grossa */              
+}
+
+.permenencia {
+    border-bottom: 3px solid rgb(255, 178, 62);   /* línia vermella grossa */              
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  padding: 40px;
+  overflow-y: auto;
+  z-index: 9999;
+}
+
+.modal:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  max-width: 800px;
+  margin: auto;
+}
+
+.modal img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.tancar {
+  font-size: 40px;
+  text-decoration: none;
+  color: black;
+  float: right;
+  margin-bottom: 20px;
+}
+
+/* imatge principal s'amaga cuan es clica un menu*/
+
+.section {
+  display: none;
+}
+
+.section:target {
+  display: block;
+}
+
+body:has(:target) .home {
+  display: none;
+}
+
+.home {
+  display: block;
+  text-align: center;
+}
+
+.home img {
+  width: 100%;
+  max-width: 600px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo img {
+  display: block;
+  height: 50px;
+}
+
+
+.section {
+  display: none;
+}
+
+/* Mostrar la secció que sigui target */
+.section:target {
+  display: block;
+}
+
+.section {
+  display: none; /* totes les seccions amagades */
+}
+
+/* Mostrar només la secció que és el target */
+.section:target {
+  display: block;
+}
+
+/* Mostrar la imatge inicial només si és target #home */
+#home:target {
+  display: block;
+}
